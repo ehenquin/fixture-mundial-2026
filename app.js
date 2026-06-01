@@ -300,47 +300,6 @@ window.markMatchAsPlayed = function (matchId) {
   });
 };
 
-function markMatchAsPlayed(matchId) {
-  let match = null;
-  let isKnockout = false;
-
-  for (const group of globalGroups) {
-    match = group.matches.find((m) => m.id === matchId);
-    if (match) {
-      match.played = true;
-
-      // recalcular tabla del grupo
-      calculateGroupStandings(group);
-
-      break;
-    }
-  }
-
-  if (!match) {
-    for (const stage of globalKnockouts) {
-      match = stage.matches.find((m) => m.id === matchId);
-      if (match) {
-        isKnockout = true;
-        match.played = true;
-        break;
-      }
-    }
-  }
-
-  if (!match) return;
-
-  if (isKnockout) {
-    checkKnockoutAdvancement(match);
-  } else {
-    buildR32IfReady();
-  }
-
-  saveData({ groups: globalGroups, knockouts: globalKnockouts });
-
-  renderGroups(globalGroups);
-  renderKnockouts(globalKnockouts);
-}
-
 function calculateGroupStandings(group) {
   const standings = {};
 
@@ -474,17 +433,6 @@ function legacyBuildR32ByRanking() {
   if (!allGroupsFinished) {
     saveData({ groups: globalGroups, knockouts: globalKnockouts });
     return;
-  }
-
-  const qTeams = getQualifiedTeams();
-  if (qTeams.length !== 32) {
-    saveData({ groups: globalGroups, knockouts: globalKnockouts });
-    return;
-  }
-
-  for (let i = 0; i < 16; i++) {
-    r32Matches[i].homeTeam = qTeams[i];
-    r32Matches[i].awayTeam = qTeams[31 - i];
   }
 
   saveData({ groups: globalGroups, knockouts: globalKnockouts });
@@ -1611,6 +1559,13 @@ function allGroupMatchesPlayed() {
   );
 }
 
+function isGroupFinished(groupId) {
+  const group = globalGroups.find((item) => item.id === groupId);
+  return Boolean(
+    group && group.matches.every((match) => match.played === true),
+  );
+}
+
 function getGroupStanding(groupId, position) {
   const group = globalGroups.find((item) => item.id === groupId);
   const standing = group && calculateGroupStandings(group)[position - 1];
@@ -1673,7 +1628,9 @@ function getKnockoutMatch(matchId) {
 
 function resolveSource(source, thirdAssignments, r32Index) {
   if (source.type === "group")
-    return getGroupStanding(source.groupId, source.position);
+    return isGroupFinished(source.groupId)
+      ? getGroupStanding(source.groupId, source.position)
+      : null;
   if (source.type === "third") return thirdAssignments[r32Index] || null;
   const sourceMatch = getKnockoutMatch(source.matchId);
   return sourceMatch ? sourceMatch[source.type] : null;
@@ -1714,22 +1671,13 @@ function updateKnockoutResult(match) {
 }
 
 function refreshKnockoutParticipants() {
-  const canResolveGroups = allGroupMatchesPlayed();
-  const thirdAssignments = canResolveGroups ? assignThirdPlacedTeams() : {};
+  const thirdAssignments = allGroupMatchesPlayed() ? assignThirdPlacedTeams() : {};
   let r32Index = 0;
   globalKnockouts.forEach((stage) =>
     stage.matches.forEach((match) => {
       const index = stage.stage === "R32" ? r32Index++ : -1;
-      const home =
-        canResolveGroups ||
-        (match.homeSource.type !== "group" && match.homeSource.type !== "third")
-          ? resolveSource(match.homeSource, thirdAssignments, index)
-          : null;
-      const away =
-        canResolveGroups ||
-        (match.awaySource.type !== "group" && match.awaySource.type !== "third")
-          ? resolveSource(match.awaySource, thirdAssignments, index)
-          : null;
+      const home = resolveSource(match.homeSource, thirdAssignments, index);
+      const away = resolveSource(match.awaySource, thirdAssignments, index);
       setKnockoutTeam(match, "home", home, match.homeSource.label);
       setKnockoutTeam(match, "away", away, match.awaySource.label);
       updateKnockoutResult(match);
