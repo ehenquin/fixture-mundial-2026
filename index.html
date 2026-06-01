@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fixture Mundial 2026</title>
+
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#1e3a8a" />
+    <link
+      rel="apple-touch-icon"
+      href="https://i.postimg.cc/KYbHgkhZ/icono-fixture-512.png"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Estilos agregados solo para el modal y los botones de goles */
+      .add-goal-btn {
+        background-color: var(--accent-color);
+        color: #fff;
+        border: none;
+        padding: 0.3rem 0.6rem;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 0.8rem;
+        margin: 0 0.5rem;
+        font-weight: 600;
+        transition: background-color 0.2s;
+      }
+
+      .add-goal-btn:hover {
+        background-color: #2563eb;
+      }
+
+      .add-goal-btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+
+      .goals-list {
+        width: 100%;
+        margin-top: 1.5rem;
+        padding-top: 1rem;
+        border-top: 1px dashed #334155;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+      }
+
+      .goal-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.4rem 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .goal-item:last-child {
+        border-bottom: none;
+      }
+
+      .match-header {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      /* Modal Styles */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.7);
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal.show {
+        display: flex;
+      }
+
+      .modal-content {
+        background-color: var(--card-bg);
+        padding: 2rem;
+        border-radius: 12px;
+        width: 90%;
+        max-width: 400px;
+        position: relative;
+        box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.5);
+      }
+
+      .close-btn {
+        position: absolute;
+        right: 1.5rem;
+        top: 1rem;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: var(--text-secondary);
+      }
+
+      .close-btn:hover {
+        color: var(--text-primary);
+      }
+
+      .form-group {
+        margin-bottom: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .form-group input,
+      .form-group select {
+        padding: 0.6rem;
+        border-radius: 6px;
+        border: 1px solid #334155;
+        background-color: var(--bg-color);
+        color: white;
+        font-family: inherit;
+      }
+
+      .time-group {
+        flex-direction: row;
+        gap: 1rem;
+      }
+
+      .time-group > div {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .btn-submit {
+        width: 100%;
+        padding: 0.75rem;
+        background-color: var(--accent-color);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 1rem;
+        transition: background-color 0.2s;
+      }
+
+      .btn-submit:hover {
+        background-color: #2563eb;
+      }
+
+      .delete-goal-btn {
+        background: transparent;
+        color: #ef4444;
+        border: none;
+        padding: 2px 6px;
+        cursor: pointer;
+        font-size: 1.1rem;
+        line-height: 1;
+        border-radius: 4px;
+        transition:
+          background-color 0.2s,
+          color 0.2s;
+        margin-left: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .delete-goal-btn:hover {
+        background-color: rgba(239, 68, 68, 0.1);
+      }
+
+      @media (max-width: 600px) {
+        .match-header {
+          flex-direction: column;
+          gap: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="welcomeScreen">
+      <div class="welcome-overlay">
+        <img
+          src="https://i.postimg.cc/jSPHNMRR/portada.jpg"
+          alt="Argentina Campeón"
+          class="welcome-image"
+        />
+
+        <div class="welcome-content">
+          <h1 class="welcome-title">Fixture Mundial 2026 ⭐ ⭐ ⭐</h1>
+
+          <p class="welcome-subtitle">
+            Aplicación desarrollada por
+            <a href="https://ehenquin.github.io/LinkTreePro/" target="_blank">
+              Eduardo Henquín
+            </a>
+          </p>
+
+          <button id="btnEnterApp" class="welcome-btn">
+            Ingresar al Fixture
+          </button>
+
+          <div class="install-card">
+            <h3>📲 Instalar App</h3>
+
+            <p>Esta aplicación puede instalarse como una app nativa.</p>
+
+            <b>Android / Chrome</b>
+
+            <ol>
+              <li>Tocá ⋮ arriba a la derecha</li>
+              <li>Elegí "Agregar a pantalla principal"</li>
+              <li>Tocá "Instalar"</li>
+            </ol>
+
+            <b>iPhone / Safari</b>
+
+            <ol>
+              <li>Tocá Compartir</li>
+              <li>Elegí "Agregar a pantalla de inicio"</li>
+              <li>Tocá "Agregar"</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <h1>Fixture Mundial 2026 ⭐⭐⭐</h1>
+    </header>
+    <main id="appContent" style="display: none">
+      <div id="fixture-container" class="fixture-container">
+        <!-- Matches will be dynamically generated here -->
+      </div>
+      <div id="knockout-container" class="knockout-container">
+        <!-- Knockout tree will be generated here -->
+      </div>
+    </main>
+
+    <!-- Modal para Agregar Gol -->
+    <div id="goal-modal" class="modal">
+      <div class="modal-content">
+        <span class="close-btn" onclick="closeGoalModal()">&times;</span>
+        <h2 style="margin-bottom: 1.5rem; font-size: 1.5rem">Cargar Gol</h2>
+        <form id="goal-form" novalidate>
+          <input type="hidden" id="modal-match-id" />
+          <input type="hidden" id="modal-team-type" />
+
+          <div class="form-group">
+            <label for="goal-player">Jugador:</label>
+            <input
+              type="text"
+              id="goal-player"
+              required
+              placeholder="Ej. L. Messi"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="goal-time"
+              >Tiempo del gol (Ej. 12, 45:30, 90+2, 90+2:15):</label
+            >
+            <input
+              type="text"
+              id="goal-time"
+              required
+              placeholder="12 o 45:30 o 90+2"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="goal-type">Tipo:</label>
+            <select id="goal-type" required>
+              <option value="Jugada">Jugada</option>
+              <option value="Penal">Penal</option>
+              <option value="Tiro libre">Tiro libre</option>
+              <option value="Autogol">Autogol</option>
+            </select>
+          </div>
+
+          <div style="display: flex; gap: 1rem">
+            <button
+              type="button"
+              class="btn-submit"
+              onclick="saveGoalFromForm(false)"
+            >
+              Guardar (seguir)
+            </button>
+            <button
+              type="button"
+              class="btn-submit"
+              style="background-color: #10b981"
+              onclick="saveGoalFromForm(true)"
+            >
+              Guardar y cerrar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+
+    <script>
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js");
+      }
+    </script>
+  </body>
+</html>

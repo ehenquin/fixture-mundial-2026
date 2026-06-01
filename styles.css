@@ -1,0 +1,580 @@
+:root {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --accent-color: #3b82f6;
+    --score-bg: #0f172a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+header {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+main {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.fixture-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.match-card {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.match-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+}
+
+.match-meta {
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.match-stadium {
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+}
+
+.mark-played-btn {
+    margin-left: 10px;
+    background: #10b981;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+}
+
+#app-toast-container {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: min(24rem, calc(100vw - 2.5rem));
+    pointer-events: none;
+}
+
+.app-toast {
+    padding: 0.9rem 1rem;
+    color: #fff;
+    background: var(--card-bg);
+    border: 1px solid #475569;
+    border-left: 4px solid #ef4444;
+    border-radius: 8px;
+    box-shadow: 0 12px 28px rgb(0 0 0 / 0.35);
+    font-size: 0.9rem;
+    font-weight: 600;
+    line-height: 1.45;
+    animation: app-toast-enter 0.25s ease-out both;
+}
+
+.app-toast.error {
+    border-left-color: #ef4444;
+}
+
+.app-toast.success {
+    border-left-color: #10b981;
+}
+
+.app-toast.warning {
+    border-left-color: #f59e0b;
+}
+
+.app-toast.info {
+    border-left-color: #3b82f6;
+}
+
+.app-toast.is-leaving {
+    animation: app-toast-exit 0.25s ease-in both;
+}
+
+@keyframes app-toast-enter {
+    from {
+        opacity: 0;
+        transform: translateX(1rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes app-toast-exit {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(1rem);
+    }
+}
+
+.team {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+}
+
+.team.away {
+    flex-direction: row-reverse;
+}
+
+.flag {
+    width: 48px;
+    height: 32px;
+    border-radius: 4px;
+    object-fit: cover;
+    box-shadow: 0 2px 4px rgb(0 0 0 / 0.2);
+}
+
+.team-name {
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+.score-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background-color: var(--score-bg);
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.score {
+    color: var(--accent-color);
+    min-width: 1.5rem;
+    text-align: center;
+}
+
+.separator {
+    color: var(--text-secondary);
+}
+
+/* Estilos para Grupos */
+.group-container {
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+.group-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background-color: #1e3a8a;
+}
+
+.group-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #fff;
+}
+
+.toggle-btn {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.toggle-btn:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.group-content {
+    padding: 1.5rem;
+    background-color: var(--bg-color);
+}
+
+.group-content .match-card {
+    margin-bottom: 1rem;
+    border: 1px solid #334155;
+    box-shadow: none;
+}
+
+.group-content .match-card:last-child {
+    margin-bottom: 0;
+}
+
+/* Tabla de Posiciones */
+.standings-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 2rem;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    text-align: center;
+    color: var(--text-primary);
+}
+
+.standings-table th {
+    background-color: #334155;
+    padding: 1rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+}
+
+.standings-table td {
+    padding: 1rem;
+    border-bottom: 1px solid #334155;
+}
+
+.standings-table tr:last-child td {
+    border-bottom: none;
+}
+
+.standings-team {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    justify-content: flex-start;
+    text-align: left;
+    font-weight: 600;
+}
+
+.standings-team img {
+    width: 24px;
+    height: 16px;
+    border-radius: 2px;
+    object-fit: cover;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Llaves Eliminatorias */
+.knockout-container {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 4px solid #1e3a8a;
+}
+
+.knockout-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: #fff;
+}
+
+.knockout-stage {
+    margin-bottom: 2.5rem;
+}
+
+.knockout-stage h3 {
+    text-align: center;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.knockout-stage .group-content {
+    display: block !important;
+}
+
+@media (max-width: 600px) {
+    #app-toast-container {
+        top: auto;
+        right: 50%;
+        bottom: 1rem;
+        width: min(90%, 24rem);
+        transform: translateX(50%);
+    }
+
+    .app-toast {
+        animation-name: app-toast-enter-mobile;
+    }
+
+    .app-toast.is-leaving {
+        animation-name: app-toast-exit-mobile;
+    }
+
+    .match-card {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .match-meta {
+        margin-bottom: 0;
+    }
+
+    .team {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .team.away {
+        flex-direction: row;
+    }
+}
+
+@keyframes app-toast-enter-mobile {
+    from {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes app-toast-exit-mobile {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(1rem);
+    }
+}
+
+
+
+/* ================================
+   PORTADA / WELCOME SCREEN
+================================ */
+
+#welcomeScreen {
+    min-height: 100vh;
+    background: #0f172a;
+    color: #fff;
+}
+
+.welcome-overlay {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    background: linear-gradient(135deg, #020617, #0f172a 45%, #1e3a8a);
+}
+
+.welcome-image {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    object-position: center;
+}
+
+.welcome-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 3rem;
+    max-width: 620px;
+}
+
+.welcome-title {
+    font-size: 3rem;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.welcome-subtitle {
+    font-size: 1.1rem;
+    color: #cbd5e1;
+    margin-bottom: 1.5rem;
+}
+
+.welcome-subtitle a {
+    color: #fbbf24;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.welcome-subtitle a:hover {
+    text-decoration: underline;
+}
+
+.welcome-btn {
+    width: 100%;
+    max-width: 340px;
+    border: none;
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    background: #2563eb;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-bottom: 1.5rem;
+}
+
+.welcome-btn:hover {
+    background: #1d4ed8;
+}
+
+.install-card {
+    background: rgba(15, 23, 42, .78);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 18px;
+    padding: 1.25rem;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .25);
+}
+
+.install-card h3 {
+    margin-bottom: .75rem;
+}
+
+.install-card p {
+    color: #cbd5e1;
+    margin-bottom: .75rem;
+}
+
+.install-card b {
+    display: block;
+    margin-top: .75rem;
+    margin-bottom: .35rem;
+    color: #fff;
+}
+
+.install-card ol {
+    padding-left: 1.2rem;
+    color: #cbd5e1;
+}
+
+@media (max-width: 800px) {
+    #welcomeScreen {
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    .welcome-overlay {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: linear-gradient(180deg, #020617, #0f172a 50%, #1e3a8a);
+    }
+
+    .welcome-image {
+        width: 100%;
+        height: clamp(260px, 38vh, 340px);
+        object-fit: contain;
+        object-position: center;
+        background: #020617;
+        padding: 0.25rem;
+    }
+
+    .welcome-content {
+        width: 100%;
+        max-width: none;
+        padding: 1.1rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+
+    .welcome-title {
+        font-size: clamp(1.65rem, 8vw, 2.2rem);
+        line-height: 1.05;
+        margin-bottom: 0.7rem;
+        letter-spacing: 1px;
+    }
+
+    .welcome-subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+    }
+
+    .welcome-btn {
+        width: 100%;
+        max-width: none;
+        padding: 0.85rem 1rem;
+        border-radius: 12px;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    .install-card {
+        padding: 1rem;
+        border-radius: 14px;
+        font-size: 0.92rem;
+    }
+
+    .install-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    .install-card p {
+        margin-bottom: 0.55rem;
+    }
+
+    .install-card b {
+        margin-top: 0.55rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .install-card ol {
+        padding-left: 1.1rem;
+    }
+
+    .install-card li {
+        margin-bottom: 0.15rem;
+    }
+}
+
+
+.welcome-title {
+    text-align: center;
+}
