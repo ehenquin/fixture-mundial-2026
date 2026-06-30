@@ -1589,34 +1589,40 @@ function getBestThirds() {
     .slice(0, 8);
 }
 
-function assignThirdPlacedTeams() {
-  const slots = OFFICIAL_KNOCKOUT_SPECS.slice(0, 16)
-    .map((spec, index) => ({ index, source: parseKnockoutSource(spec[4]) }))
-    .filter((slot) => slot.source.type === "third");
-  const thirds = getBestThirds();
-  const result = {};
 
-  function assign(slotIndex, usedGroups) {
-    if (slotIndex === slots.length) return true;
-    const slot = slots[slotIndex];
-    for (const third of thirds) {
-      if (
-        usedGroups.has(third.groupId) ||
-        !slot.source.groupIds.includes(third.groupId)
-      )
-        continue;
-      result[slot.index] = third.standing.team;
-      usedGroups.add(third.groupId);
-      if (assign(slotIndex + 1, usedGroups)) return true;
-      usedGroups.delete(third.groupId);
-      delete result[slot.index];
-    }
-    return false;
+
+
+
+function assignThirdPlacedTeams() {
+
+  function getThird(groupId) {
+    const group = globalGroups.find(g => g.id === groupId);
+    if (!group) return null;
+
+    const table = calculateGroupStandings(group);
+    return table[2]?.team || null;
   }
 
-  assign(0, new Set());
-  return result;
+  return {
+    1: getThird("D"),   // Partido 74 -> Paraguay
+    4: getThird("F"),   // Partido 77 -> Suecia
+    6: getThird("E"),   // Partido 79 -> Ecuador
+    7: getThird("K"),   // Partido 80 -> RD Congo
+    8: getThird("B"),   // Partido 81 -> Bosnia
+    9: getThird("I"),   // Partido 82 -> Senegal
+    12: getThird("J"),  // Partido 85 -> Argelia
+    14: getThird("L")   // Partido 87 -> Ghana
+  };
 }
+
+
+
+
+
+
+
+
+
 
 function getKnockoutMatch(matchId) {
   for (const stage of globalKnockouts) {
