@@ -1632,15 +1632,49 @@ function getKnockoutMatch(matchId) {
   return null;
 }
 
+
+
+
+
+
+
 function resolveSource(source, thirdAssignments, r32Index) {
-  if (source.type === "group")
+
+  if (source.type === "group") {
     return isGroupFinished(source.groupId)
       ? getGroupStanding(source.groupId, source.position)
       : null;
-  if (source.type === "third") return thirdAssignments[r32Index] || null;
-  const sourceMatch = getKnockoutMatch(source.matchId);
-  return sourceMatch ? sourceMatch[source.type] : null;
+  }
+
+  if (source.type === "third") {
+    return thirdAssignments[r32Index] || null;
+  }
+
+  if (source.type === "winner") {
+    const m = getKnockoutMatch(source.matchId);
+    return m?.winner || null;
+  }
+
+  if (source.type === "loser") {
+    const m = getKnockoutMatch(source.matchId);
+    return m?.loser || null;
+  }
+
+  return null;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 function sameTeam(first, second) {
   return (
