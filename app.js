@@ -1712,6 +1712,7 @@ function updateKnockoutResult(match) {
 
 function refreshKnockoutParticipants() {
   const thirdAssignments = allGroupMatchesPlayed() ? assignThirdPlacedTeams() : {};
+  console.log("TERCEROS", thirdAssignments);
   let r32Index = 0;
   globalKnockouts.forEach((stage) =>
     stage.matches.forEach((match) => {
